@@ -1,12 +1,12 @@
-# 📚 Library Management System
+# Library Management System
 
-A web-based Library Management System developed using **Java, Spring Boot, Maven, and Thymeleaf**, with automated build integration using **Jenkins** and containerization using **Docker and Docker Compose**.
+A web-based Library Management System developed using **Java, Spring Boot, Maven, and Thymeleaf**, with automated build integration using **Jenkins**, containerization using **Docker and Docker Compose**, and deployment using **Kubernetes**.
 
-## 🚀 Project Overview
+## 1. Project Overview
 
-The Library Management System provides a web-based platform for managing library book information. It demonstrates Spring Boot application development, Maven build automation, Jenkins CI/CD integration, and Docker containerization.
+The Library Management System provides a web-based platform for managing library book information. This project demonstrates Spring Boot application development, Maven build automation, Jenkins CI integration, Docker containerization, and Kubernetes deployment.
 
-## 🛠️ Technologies Used
+## 2. Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -15,52 +15,59 @@ The Library Management System provides a web-based platform for managing library
 | Maven | Build management |
 | Spring Web | Web application |
 | Thymeleaf | Frontend templates |
-| HTML & CSS | User interface |
-| Jenkins | CI/CD automation |
+| HTML and CSS | User interface |
+| Jenkins | CI/CD build automation |
 | Docker | Application containerization |
-| Docker Compose | Container management and deployment |
-| Git & GitHub | Version control |
+| Docker Compose | Container management |
+| Kubernetes | Container orchestration |
+| Git and GitHub | Version control |
 
-## ✨ Key Features
+## 3. Key Features
 
 - Library book management
 - Book title and author information
 - Book category management
 - Spring Boot web application
 - Maven build automation
-- Jenkins CI/CD pipeline
+- Jenkins CI pipeline
 - Docker image creation
 - Docker container execution
 - Docker Compose deployment
+- Kubernetes deployment with two replicas
+- Kubernetes Service for application access
 
-## 📂 Project Structure
+## 4. Project Structure
 
 ```text
 LibraryManagementSystem/
-│
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── com/library/
-│   │   │       ├── controller/
-│   │   │       ├── model/
-│   │   │       └── service/
-│   │   │
-│   │   └── resources/
-│   │       ├── templates/
-│   │       └── static/
-│   │           └── css/
-│   │
-│   └── test/
-│
-├── Dockerfile
-├── docker-compose.yml
-├── Jenkinsfile
-├── pom.xml
-└── README.md
+|
+|-- src/
+|   |-- main/
+|   |   |-- java/
+|   |   |   |-- com/library/
+|   |   |       |-- controller/
+|   |   |       |-- model/
+|   |   |       |-- service/
+|   |   |
+|   |   |-- resources/
+|   |       |-- templates/
+|   |       |-- static/
+|   |           |-- css/
+|   |
+|   |-- test/
+|
+|-- k8s/
+|   |-- deployment.yaml
+|   |-- service.yaml
+|
+|-- Dockerfile
+|-- docker-compose.yml
+|-- Jenkinsfile
+|-- pom.xml
+|-- README.md
 ```
 
-## ⚙️ Prerequisites
+## 5. Prerequisites
 
 Install the following software:
 
@@ -69,9 +76,11 @@ Install the following software:
 - Docker Desktop
 - Jenkins
 - Git
+- Kubernetes enabled in Docker Desktop
+- kubectl
 - Visual Studio Code (optional)
 
-## 💻 Run Locally
+## 6. Run Locally
 
 **Step 1: Clone the repository**
 
@@ -101,39 +110,39 @@ mvn spring-boot:run
 
 http://localhost:8081
 
-## 🐳 Docker Implementation
+## 7. Docker Implementation
 
 This project supports Docker containerization.
 
-**Step 1: Build Maven JAR**
+**Step 1: Build the Maven JAR**
 
 ```bash
 mvn clean package
 ```
 
-**Step 2: Build Docker Image**
+**Step 2: Build the Docker image**
 
 ```bash
 docker build -t library-management-system:1.0 .
 ```
 
-**Step 3: Run Docker Container**
+**Step 3: Run the Docker container**
 
 ```bash
 docker run -d --name library-management-container -p 8082:8080 library-management-system:1.0
 ```
 
-**Step 4: Verify Docker Container**
+**Step 4: Verify the container**
 
 ```bash
 docker ps
 ```
 
-**Step 5: Access the Docker Application**
+**Step 5: Access the Docker application**
 
 http://localhost:8082
 
-## 🐳 Docker Compose Deployment
+## 8. Docker Compose Deployment
 
 Docker Compose is used to manage and deploy the Library Management System container.
 
@@ -141,41 +150,35 @@ Docker Compose is used to manage and deploy the Library Management System contai
 
 Make sure Docker Desktop is running.
 
-**Step 2: Navigate to the project directory**
-
-```bash
-cd LibraryManagementSystem
-```
-
-**Step 3: Start the application using Docker Compose**
+**Step 2: Start the application**
 
 ```bash
 docker compose up -d
 ```
 
-**Step 4: Verify container status**
+**Step 3: Verify container status**
 
 ```bash
 docker compose ps
 ```
 
-**Step 5: Access the application**
+**Step 4: Access the application**
 
 http://localhost:8082
 
-**Step 6: View application logs**
+**Step 5: View application logs**
 
 ```bash
 docker compose logs
 ```
 
-**Step 7: Stop the application**
+**Step 6: Stop the application**
 
 ```bash
 docker compose down
 ```
 
-## 🔄 Jenkins CI/CD Integration
+## 9. Jenkins CI Integration
 
 Jenkins is used to automate the project build and testing process.
 
@@ -191,32 +194,129 @@ Jenkins Dashboard:
 
 http://localhost:8080
 
-## 🌐 Application URLs
+## 10. Kubernetes Deployment
 
-| Service | URL |
+Kubernetes is used to deploy and manage the containerized Library Management System.
+
+The Kubernetes configuration files are available in the `k8s` directory.
+
+- `deployment.yaml` - Defines the application Deployment with two replicas.
+- `service.yaml` - Defines a NodePort Service to expose the application.
+
+### 10.1 Kubernetes Configuration
+
+| Component | Configuration |
 |---|---|
-| Jenkins | http://localhost:8080 |
-| Local Spring Boot Application | http://localhost:8081 |
-| Docker Compose Application | http://localhost:8082 |
+| Deployment name | library-management |
+| Number of replicas | 2 |
+| Docker image | library-management-system:1.0 |
+| Container port | 8080 |
+| Service name | library-management-service |
+| Service type | NodePort |
+| NodePort | 30080 |
 
-## 📦 Docker Image Details
+### 10.2 Deploy the Application
 
-```text
-Image Name: library-management-system
-Tag: 1.0
-Container Name: library-management-container
-Container Port: 8080
-Host Port: 8082
+**Step 1: Enable Kubernetes**
+
+Start Docker Desktop and make sure Kubernetes is enabled and running.
+
+**Step 2: Build the Docker image**
+
+```bash
+docker build -t library-management-system:1.0 .
 ```
 
-## 🔗 GitHub Repository
+**Step 3: Apply the Deployment configuration**
 
-[Library Management System - GitHub](https://github.com/pujarivamshikrishna14-pvk/LibraryManagementSystem)
+```bash
+kubectl apply -f k8s/deployment.yaml
+```
 
-## 👨‍💻 Author
+**Step 4: Apply the Service configuration**
+
+```bash
+kubectl apply -f k8s/service.yaml
+```
+
+**Step 5: Verify the Deployment**
+
+```bash
+kubectl get deployments
+```
+
+**Step 6: Verify the Pods**
+
+```bash
+kubectl get pods
+```
+
+The expected deployment status is two ready replicas, with both application Pods running.
+
+**Step 7: Verify the Service**
+
+```bash
+kubectl get services
+```
+
+The application Service is configured with NodePort `30080`.
+
+### 10.3 Access the Kubernetes Application
+
+To access the application using port forwarding, execute:
+
+```bash
+kubectl port-forward service/library-management-service 8085:8080
+```
+
+Keep this terminal running and open the following URL in your browser:
+
+http://localhost:8085
+
+**Note:** Port forwarding remains active only while the command is running. The NodePort Service is configured on port 30080; direct localhost access to that port was not verified in this setup.
+
+### 10.4 Useful Kubernetes Commands
+
+Check Kubernetes nodes:
+
+```bash
+kubectl get nodes
+```
+
+Check Pods:
+
+```bash
+kubectl get pods
+```
+
+Check Deployments:
+
+```bash
+kubectl get deployments
+```
+
+Check Services:
+
+```bash
+kubectl get services
+```
+
+View application logs:
+
+```bash
+kubectl logs -l app=library-management
+```
+
+Delete the Kubernetes resources:
+
+```bash
+kubectl delete -f k8s/
+```
+
+## 11. Author
 
 Developed as a Java Full Stack and DevOps academic project.
 
-## 📄 License
+## 12. License
 
 This project is developed for educational and academic purposes.
